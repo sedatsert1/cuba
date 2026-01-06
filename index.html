@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elisa Moda - Gelinlik, Abiye ve Günlük Elbiseler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7f7;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4a574;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #b08d6f;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #d4a574;
+        }
+        
+        .icons a {
+            color: #555;
+            margin-left: 15px;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        .icons a:hover {
+            color: #d4a574;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #d4a574;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #b08d6f;
+        }
+        
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #555;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #d4a574;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+        
+        .category-card {
+            flex-basis: 32%;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-info h3 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        /* Products Section */
+        .products {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            flex-basis: 23%;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        .price {
+            color: #d4a574;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-info .btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex-basis: 23%;
+        }
+        
+        .footer-column h3 {
+            color: #d4a574;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #d4a574;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background-color: #444;
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #d4a574;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .category-card, .product-card {
+                flex-basis: 48%;
+            }
+            
+            .footer-column {
+                flex-basis: 48%;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .category-card, .product-card {
+                flex-basis: 100%;
+            }
+            
+            .footer-column {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Elisa<span>Moda</span></a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#">Ana Sayfa</a></li>
+                        <li><a href="#gelinlik">Gelinlikler</a></li>
+                        <li><a href="#abiye">Abiyeler</a></li>
+                        <li><a href="#gunluk">Günlük Elbiseler</a></li>
+                        <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="icons">
+                    <a href="#"><i class="fas fa-search"></i></a>
+                    <a href="#"><i class="fas fa-user"></i></a>
+                    <a href="#"><i class="fas fa-shopping-bag"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Özel Günlerinizin İhtişamı</h1>
+            <p>En şık gelinlikler, abiyeler ve günlük elbiseler burada! Kaliteli kumaşlar, özenli işçilik ve modern tasarımlarla hazırlanan koleksiyonumuzu keşfedin.</p>
+            <a href="#urunler" class="btn">Koleksiyonu İncele</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <div class="container">
+        <h2 class="section-title" id="urunler">Kategoriler</h2>
+        <div class="categories">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1519657337289-077653f7248a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Gelinlik">
+                <div class="category-info">
+                    <h3>Gelinlikler</h3>
+                    <p>Özel gününüz için unutulmaz gelinlikler</p>
+                    <a href="#gelinlik" class="btn">İncele</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w-1350&q=80" alt="Abiye">
+                <div class="category-info">
+                    <h3>Abiyeler</h3>
+                    <p>Düğün, nişan, davet ve özel günler için</p>
+                    <a href="#abiye" class="btn">İncele</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Günlük Elbise">
+                <div class="category-info">
+                    <h3>Günlük Elbiseler</h3>
+                    <p>Gündelik yaşamda şıklığınızı koruyun</p>
+                    <a href="#gunluk" class="btn">İncele</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Products Section - Gelinlikler -->
+        <h2 class="section-title" id="gelinlik">Gelinlik Modelleri</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Princess Gelinlik">
+                <div class="product-info">
+                    <h3>Princess Kesim Gelinlik</h3>
+                    <p>İnce işlemeli, balenli etekli</p>
+                    <div class="price">₺12.499</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1519161018888-6a43fea30caa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Mermer Gelinlik">
+                <div class="product-info">
+                    <h3>Mermer Kesim Gelinlik</h3>
+                    <p>Vücut hatlarını vurgulayan</p>
+                    <div class="price">₺10.999</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-1.2.1&auto=format&fit=crop&w-1350&q=80" alt="Klasik Gelinlik">
+                <div class="product-info">
+                    <h3>Klasik İşlemeli Gelinlik</h3>
+                    <p>Sedef ve incili işlemeli</p>
+                    <div class="price">₺14.299</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1570651851409-93d5c4c5d72c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Modern Gelinlik">
+                <div class="product-info">
+                    <h3>Modern Minimal Gelinlik</h3>
+                    <p>Sade ve zarif tasarım</p>
+                    <div class="price">₺8.999</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Products Section - Abiyeler -->
+        <h2 class="section-title" id="abiye">Abiye Modelleri</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Saten Abiye">
+                <div class="product-info">
+                    <h3>Saten Uzun Abiye</h3>
+                    <p>Düğün ve özel davetler için</p>
+                    <div class="price">₺3.499</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="İşlemeli Abiye">
+                <div class="product-info">
+                    <h3>İşlemeli Topuz Abiye</h3>
+                    <p>Nişan ve kına geceleri için</p>
+                    <div class="price">₺4.199</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Kısa Abiye">
+                <div class="product-info">
+                    <h3>Kısa Plaj Abiyesi</h3>
+                    <p>Plaj partileri ve yaz davetleri</p>
+                    <div class="price">₺2.799</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1575523470786-4e7796a6dc8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Balık Sırtı Abiye">
+                <div class="product-info">
+                    <h3>Balık Sırtı Abiye</h3>
+                    <p>Gala ve resmi davetler için</p>
+                    <div class="price">₺5.499</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Products Section - Günlük Elbiseler -->
+        <h2 class="section-title" id="gunluk">Günlük Elbiseler</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Yazlık Elbise">
+                <div class="product-info">
+                    <h3>Yazlık Çiçekli Elbise</h3>
+                    <p>Pamuklu kumaş, rahat kesim</p>
+                    <div class="price">₺899</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ofis Elbisesi">
+                <div class="product-info">
+                    <h3>Ofis Stili Elbise</h3>
+                    <p>Resmi toplantılar için uygun</p>
+                    <div class="price">₺1.299</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1572804013427-4d7ca6d5e5a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Gece Elbisesi">
+                <div class="product-info">
+                    <h3>Gece Yemeği Elbisesi</h3>
+                    <p>Akşam buluşmaları için şık</p>
+                    <div class="price">₺1.599</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Günlük Elbise">
+                <div class="product-info">
+                    <h3>Günlük Kullanım Elbisesi</h3>
+                    <p>Gündelik yaşamda konforlu</p>
+                    <div class="price">₺749</div>
+                    <a href="#" class="btn">Sepete Ekle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Elisa Moda</h3>
+                    <p>Özel günleriniz için en şık gelinlik, abiye ve günlük elbiseler. Kalite ve şıklığı bir arada sunuyoruz.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Hızlı Menü</h3>
+                    <ul>
+                        <li><a href="#">Ana Sayfa</a></li>
+                        <li><a href="#gelinlik">Gelinlikler</a></li>
+                        <li><a href="#abiye">Abiyeler</a></li>
+                        <li><a href="#gunluk">Günlük Elbiseler</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Yardım</h3>
+                    <ul>
+                        <li><a href="#">Sık Sorulan Sorular</a></li>
+                        <li><a href="#">Ödeme Seçenekleri</a></li>
+                        <li><a href="#">Kargo ve Teslimat</a></li>
+                        <li><a href="#">İade ve Değişim</a></li>
+                        <li><a href="#">Bize Ulaşın</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>İletişim</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> İstiklal Cad. No:123, İstanbul</li>
+                        <li><i class="fas fa-phone"></i> 0212 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> info@elisamoda.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Elisa Moda. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sepete ekle butonları için basit bir işlev
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if(this.textContent === 'Sepete Ekle') {
+                    e.preventDefault();
+                    const productName = this.parentElement.querySelector('h3').textContent;
+                    alert(productName + " sepete eklendi!");
+                    
+                    // Sepet simgesine animasyon ekle
+                    const cartIcon = document.querySelector('.fa-shopping-bag');
+                    cartIcon.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        cartIcon.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            });
+        });
+        
+        // Mobil menü için responsive tasarım (basit versiyon)
+        window.addEventListener('resize', function() {
+            if(window.innerWidth <= 768) {
+                const nav = document.querySelector('nav ul');
+                nav.style.flexWrap = 'wrap';
+                nav.style.justifyContent = 'center';
+            }
+        });
+    </script>
+</body>
+</html>
